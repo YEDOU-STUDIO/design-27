@@ -1,12 +1,10 @@
 # ==============================================================
 # Decap CMS 配置（GitHub backend + GitHub Pages）
 #
-# 首次启用前，按 README「四、启用 /admin/ 后台」替换下面 3 个占位符：
-#   1) repo        → 你的 "GitHub 用户名/仓库名"
-#   2) base_url    → 你自己部署的 OAuth 代理域名（只写域名，不带路径）
-#   3) auth_endpoint → 按代理实际路径填写，官方示例为 auth
+# 已填完：repo、branch、base_url、auth_endpoint。
+# 以后若换 Worker，只需改 base_url 这一行（只写域名，不带路径、不带末尾斜杠）。
 #
-# 注意：GitHub OAuth 的 Client Secret 只能放在代理服务端的环境变量里，
+# 注意：GitHub OAuth 的 Client Secret 只能放在 Worker 的环境变量里，
 #       绝不要写进这个仓库或前端文件。
 # ==============================================================
 
@@ -14,8 +12,8 @@ backend:
   name: github
   repo: YEDOU-STUDIO/design-27 # 已填：用户名/仓库名
   branch: main
-  base_url: https://YOUR-OAUTH-PROXY.example.com # 占位符：你自己部署的 OAuth 代理域名
-  auth_endpoint: auth # 占位符：按代理路径改，Decap 官方示例为 auth
+  base_url: https://decap-auth.1076397609.workers.dev # 已填：Cloudflare Worker 代理地址
+  auth_endpoint: auth # 已填：Worker 里 /auth 的路径，不带斜杠
 
 # 后台上传的图片存这里，前台用 images/uploads/xxx 引用
 # 用相对路径（不带开头的 /）：站点在 /design-27/ 子路径下，绝对路径会 404
