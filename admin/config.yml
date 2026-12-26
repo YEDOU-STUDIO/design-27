@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: https://github.com/YEDOU-STUDIO/yedou-design-site/settings/pages
+  repo: https://github.com/YEDOU-STUDIO/yedou-design-site
   branch: main
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth
