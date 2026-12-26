@@ -5,7 +5,7 @@ backend:
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth
   identity:
-    client_id: Ov23lijZRDiy1FHBlytu
+    client_id: Ov23liIneelEj9AlJZBf
 media_folder: "images/uploads"
 public_folder: "images/uploads"
 
