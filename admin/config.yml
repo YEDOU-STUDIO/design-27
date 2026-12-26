@@ -7,7 +7,7 @@ backend:
   identity:
     client_id: Ov23lijZRDiy1FHBlytu
 media_folder: "images/uploads"
-public_folder: "/images/uploads"
+public_folder: "images/uploads"
 
 collections:
   - name: "quote_items"
