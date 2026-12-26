@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "title": "基础视觉包",
+      "type": "基础套餐",
+      "price": 1600,
+      "description": "Logo 设计 + 色彩、字体、辅助图形规范，含 2 轮修改。适合刚起步的小店与个人品牌。",
+      "active": true,
+      "order": 10
+    },
+    {
+      "title": "品牌全案包",
+      "type": "基础套餐",
+      "price": 4800,
+      "description": "品牌定位梳理 + Logo + 完整 VI 手册 + 5 项核心应用物料，含 3 轮修改。适合准备开店、统一对外形象的团队。",
+      "active": true,
+      "order": 20
+    },
+    {
+      "title": "电商视觉包",
+      "type": "基础套餐",
+      "price": 2200,
+      "description": "主图 + 详情页 + 店铺首页整体风格统一，含 2 轮修改，交付可直接上架的图片。",
+      "active": true,
+      "order": 30
+    },
+    {
+      "title": "单品包装设计",
+      "type": "附加项",
+      "price": 800,
+      "description": "一款产品的包装结构与平面设计，不含打样与印刷费用。",
+      "active": true,
+      "order": 100
+    },
+    {
+      "title": "包装系列延展",
+      "type": "附加项",
+      "price": 600,
+      "description": "在同一视觉下延展一款新口味或新规格，按款计。",
+      "active": true,
+      "order": 110
+    },
+    {
+      "title": "电商详情页（1 屏）",
+      "type": "附加项",
+      "price": 300,
+      "description": "按屏计费，含文案排版与产品图处理。",
+      "active": true,
+      "order": 120
+    },
+    {
+      "title": "社交媒体配图 6 张",
+      "type": "附加项",
+      "price": 500,
+      "description": "统一模板 + 6 张成品图，适配小红书与朋友圈尺寸。",
+      "active": true,
+      "order": 130
+    },
+    {
+      "title": "线下海报 / 易拉宝",
+      "type": "附加项",
+      "price": 400,
+      "description": "含 1 版排版，输出印刷用文件（出血与色彩模式已处理）。",
+      "active": true,
+      "order": 140
+    },
+    {
+      "title": "品牌手册排版（20P 内）",
+      "type": "附加项",
+      "price": 1200,
+      "description": "把已有内容排成可对外交付的 PDF 手册，含目录与页码体系。",
+      "active": true,
+      "order": 150
+    },
+    {
+      "title": "空间导视图标与点位",
+      "type": "附加项",
+      "price": 900,
+      "description": "门头、楼层、指示牌图标设计与点位建议，不含制作与安装。",
+      "active": true,
+      "order": 160
+    },
+    {
+      "title": "加急交付（工期压缩 30%）",
+      "type": "附加项",
+      "price": 900,
+      "description": "插队排期，需先确认当前排期是否可以插入。",
+      "active": true,
+      "order": 170
+    },
+    {
+      "title": "三视图 / 效果图渲染",
+      "type": "附加项",
+      "price": 700,
+      "description": "示例：这条已停用，前台不显示，用来验证 active 开关是否生效。",
+      "active": false,
+      "order": 180
+    }
+  ]
+}

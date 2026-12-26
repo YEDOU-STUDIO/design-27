@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价估算 · 设计工作室</title>
+<meta name="description" content="基础套餐单选、附加项多选，实时计算预估价，支持折扣系数，可生成报价单并一键复制或打印成 PDF。">
+<meta name="page-label" content="报价估算">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name" data-site-title>设计工作室</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="works.html">作品</a>
+      <a href="quote.html" aria-current="page">报价</a>
+      <a href="about.html">关于</a>
+      <a class="nav-cta" href="quote.html">估算报价</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <section class="page-intro">
+    <p class="eyebrow">QUOTE / 报价估算</p>
+    <h1>先自己算一遍，再决定聊不聊</h1>
+    <p class="lede">基础套餐单选，附加项可多选；勾选后总价实时更新，也可以输入折扣系数（例如 0.85）。这里显示的是预估价，最终以需求确认后为准。</p>
+  </section>
+
+  <div class="alert" id="data-alert" hidden>
+    <strong id="data-alert-title">报价数据没能读出来</strong>
+    <p id="data-alert-body"></p>
+  </div>
+
+  <div class="quote-layout">
+
+    <div class="quote-form">
+
+      <section class="option-block">
+        <div class="block-head">
+          <h2>① 基础套餐</h2>
+          <p class="block-note">单选 · 必选一项</p>
+        </div>
+        <div class="option-list" id="base-list">
+          <p class="empty-note">正在读取报价项目……</p>
+        </div>
+      </section>
+
+      <section class="option-block">
+        <div class="block-head">
+          <h2>② 附加项</h2>
+          <p class="block-note">多选 · 按需叠加</p>
+        </div>
+        <div class="option-list" id="addon-list"></div>
+      </section>
+
+      <p class="hint">价格与说明来自 <code>data/quote_items.json</code>，由 <code>/admin/</code> 后台维护；已停用的项目不会显示。</p>
+
+    </div>
+
+    <aside class="summary" aria-labelledby="summary-title">
+      <div class="summary-head">
+        <h2 id="summary-title">报价摘要</h2>
+        <span class="summary-count" id="summary-count">已选 0 项</span>
+      </div>
+
+      <ul class="summary-items" id="summary-items">
+        <li class="summary-empty">正在读取报价项目……</li>
+      </ul>
+
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>小计</span>
+          <span id="subtotal">¥0</span>
+        </div>
+        <div class="summary-row">
+          <span>折扣系数</span>
+          <span class="discount-inline">
+            <input class="discount-input" id="discount" name="discount" type="number"
+                   inputmode="decimal" min="0.01" max="1" step="0.01" value="1.00"
+                   aria-label="折扣系数" aria-describedby="discount-hint">
+          </span>
+        </div>
+        <div class="summary-row">
+          <span>优惠金额</span>
+          <span id="saved">¥0</span>
+        </div>
+      </div>
+
+      <p class="hint" id="discount-hint">1 = 原价；0.85 = 85 折。有效范围 0.01–1。</p>
+
+      <div class="total-block">
+        <p class="total-line" id="total-line">预估报价：<strong class="amount">¥0</strong> 起，<span class="soft">最终报价以需求确认后为准。</span></p>
+        <p class="summary-note" id="summary-note"></p>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn" id="btn-generate">生成报价单</button>
+        <button type="button" class="btn btn-ghost" id="btn-copy">一键复制</button>
+        <button type="button" class="btn btn-ghost" id="btn-print">打印 / 导出 PDF</button>
+      </div>
+
+      <p class="hint">打印时在浏览器打印窗口选择「另存为 PDF」，建议勾选「背景图形」。</p>
+    </aside>
+
+  </div>
+
+  <section class="sheet" id="quote-sheet" aria-live="polite">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-kicker">Quotation</p>
+        <h2>设计服务报价单</h2>
+      </div>
+      <div class="sheet-meta" id="sheet-meta"></div>
+    </div>
+    <div id="sheet-body"></div>
+    <p class="sheet-note" id="sheet-note"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span data-year>2026</span> <span data-site-title>设计工作室</span></p>
+    <nav aria-label="底部导航">
+      <a href="index.html">首页</a>
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <p>静态站点 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/quote.js"></script>
+</body>
+</html>

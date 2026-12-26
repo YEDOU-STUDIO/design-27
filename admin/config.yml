@@ -1,23 +1,104 @@
+# ==============================================================
+# Decap CMS 配置（GitHub backend + GitHub Pages）
+#
+# 首次启用前，按 README「四、启用 /admin/ 后台」替换下面 3 个占位符：
+#   1) repo        → 你的 "GitHub 用户名/仓库名"
+#   2) base_url    → 你自己部署的 OAuth 代理域名（只写域名，不带路径）
+#   3) auth_endpoint → 按代理实际路径填写，官方示例为 auth
+#
+# 注意：GitHub OAuth 的 Client Secret 只能放在代理服务端的环境变量里，
+#       绝不要写进这个仓库或前端文件。
+# ==============================================================
+
 backend:
   name: github
-  repo: YEDOU-STUDIO/design-27
+  repo: YEDOU-STUDIO/design-27 # 已填：用户名/仓库名
   branch: main
-  # base_url 和 auth_endpoint 我们稍后再填，先保留
-  # base_url: 
-  # auth_endpoint: auth
+  base_url: https://YOUR-OAUTH-PROXY.example.com # 占位符：你自己部署的 OAuth 代理域名
+  auth_endpoint: auth # 占位符：按代理路径改，Decap 官方示例为 auth
 
+# 后台上传的图片存这里，前台用 images/uploads/xxx 引用
+# 用相对路径（不带开头的 /）：站点在 /design-27/ 子路径下，绝对路径会 404
 media_folder: "images/uploads"
 public_folder: "images/uploads"
 
+# 发布即直接提交到 main 分支（GitHub Pages 会自动重新部署）
+publish_mode: simple
+
 collections:
-  - name: "quote_items"
-    label: "报价项目"
-    folder: "data/quote_items"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "项目名称", name: "title", widget: "string" }
-      - { label: "价格", name: "price", widget: "number", value_type: "int" }
-      - { label: "分类", name: "category", widget: "select", options: ["基础套餐", "附加项"] }
-      - { label: "说明", name: "description", widget: "text", required: false }
-      - { label: "是否启用", name: "active", widget: "boolean", default: true }
+  # ---------------- 报价项目 ----------------
+  - name: quote
+    label: 报价项目
+    label_singular: 报价项目
+    description: 前台 quote.html 读取这个文件；停用（active 关闭）的项目不会显示。
+    files:
+      - name: quote_items
+        label: 报价项目列表
+        file: data/quote_items.json
+        fields:
+          - name: items
+            label: 项目
+            label_singular: 项目
+            widget: list
+            summary: "{{fields.title}} · {{fields.price}} 元"
+            collapsed: false
+            fields:
+              - name: title
+                label: 名称
+                widget: string
+
+              - name: type
+                label: 类型
+                widget: select
+                options:
+                  - 基础套餐
+                  - 附加项
+                default: 附加项
+
+              - name: price
+                label: 价格（元）
+                widget: number
+                value_type: int
+                min: 0
+                default: 0
+
+              - name: description
+                label: 说明
+                widget: text
+                required: false
+
+              - name: active
+                label: 是否启用
+                widget: boolean
+                default: true
+
+              - name: order
+                label: 排序（数字小的排在前面）
+                widget: number
+                value_type: int
+                default: 100
+
+  # ---------------- 网站设置 ----------------
+  - name: settings
+    label: 网站设置
+    files:
+      - name: site
+        label: 网站设置
+        file: data/site.json
+        fields:
+          - name: site_title
+            label: 网站标题
+            widget: string
+
+          - name: wechat
+            label: 联系微信
+            widget: string
+
+          - name: email
+            label: 邮箱
+            widget: string
+
+          - name: quote_note
+            label: 报价说明
+            widget: text
+            required: false
