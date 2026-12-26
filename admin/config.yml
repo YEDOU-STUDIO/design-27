@@ -1,1 +1,23 @@
+backend:
+  name: github
+  repo: https://github.com/YEDOU-STUDIO/yedou-design-site/settings/pages
+  branch: main
+  base_url: https://decap-cms-oauth.netlify.app
+  auth_endpoint: /auth
+  identity:
+    client_id: Ov23lijZRDiy1FHBlytu
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
+collections:
+  - name: "quote_items"
+    label: "报价项目"
+    folder: "data/quote_items"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "项目名称", name: "title", widget: "string" }
+      - { label: "价格", name: "price", widget: "number", value_type: "int" }
+      - { label: "分类", name: "category", widget: "select", options: ["基础套餐", "附加项"] }
+      - { label: "说明", name: "description", widget: "text", required: false }
+      - { label: "是否启用", name: "active", widget: "boolean", default: true }
