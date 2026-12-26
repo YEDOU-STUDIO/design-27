@@ -2,10 +2,10 @@ backend:
   name: github
   repo: YEDOU-STUDIO/design-27
   branch: main
-  base_url: https://decap-cms-oauth.netlify.app
-  auth_endpoint: /auth
-  identity:
-    client_id: Ov23liIneelEj9AlJZBf
+  # base_url 和 auth_endpoint 我们稍后再填，先保留
+  # base_url: 
+  # auth_endpoint: auth
+
 media_folder: "images/uploads"
 public_folder: "images/uploads"
 
